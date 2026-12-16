@@ -396,7 +396,7 @@ label { font-size: 1rem; color: #444; }
 input { font-size: 1.1rem; padding: 12px; border: 2px solid #d1c4e9; border-radius: 12px;
   width: 100%; margin-top: 6px; background: #fff; color: #111; outline: none; }
 input:focus { border-color: #8e24aa; }
-button.big { font-size: 1.3rem; font-weight: 800; padding: 15px; border: 0; border-radius: 14px; color: #fff;
+button.big { font-size: 1.3rem; font-weight: 800; padding: .7em; border: 0; border-radius: 14px; color: #fff;
   width: 100%; margin-top: 10px; background: linear-gradient(135deg, #555, #333);
   box-shadow: 0 4px 0 rgba(0,0,0,.2); transition: transform .08s; }
 button.big:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
@@ -404,7 +404,7 @@ button.big.roll { background: linear-gradient(135deg, #ff9800, #e53935); }
 button.big.done { background: linear-gradient(135deg, #66bb6a, #2e7d32); }
 button.big.endturn { background: linear-gradient(135deg, #42a5f5, #3949ab); }
 button.big.join { background: linear-gradient(135deg, #ab47bc, #6a1b9a); }
-button.big.leave { background: linear-gradient(135deg, #90a4ae, #546e7a); font-size: 1rem; padding: 11px; margin-top: 16px; }
+button.big.leave { background: linear-gradient(135deg, #90a4ae, #546e7a); font-size: 1rem; padding: .6em; margin-top: 16px; }
 button.big:disabled { background: #cfd8dc; color: #607d8b; box-shadow: none; }
 button.big.pulse:not(:disabled) { animation: pulse 1.4s infinite; }
 @keyframes pulse { 0%,100% { box-shadow: 0 4px 0 rgba(0,0,0,.2), 0 0 0 0 rgba(255,152,0,.35); }
@@ -418,8 +418,8 @@ button.big.pulse:not(:disabled) { animation: pulse 1.4s infinite; }
 .yourturn { margin-top: 6px; text-align: center; font-weight: 800; font-size: 1.05rem; padding: 5px;
   border-radius: 12px; background: #fff3e0; color: #e65100; border: 2px solid #ffb74d; }
 .dice { display: flex; gap: 7px; justify-content: center; margin: 4px 0 2px; }
-.die { width: 14.5vw; max-width: 72px; aspect-ratio: 1; border-radius: 12px; display: flex;
-  align-items: center; justify-content: center; font-size: clamp(24px, 8vw, 40px); font-weight: 900;
+.die { width: min(14.5vw, calc(72px * var(--s))); aspect-ratio: 1; border-radius: 12px; display: flex;
+  align-items: center; justify-content: center; font-size: min(8vw, calc(40px * var(--s))); font-weight: 900;
   box-shadow: 0 4px 0 rgba(0,0,0,.25), 0 6px 12px rgba(0,0,0,.15); }
 .die.rolling { animation: roll .6s ease-out; }
 @keyframes roll { 0% { transform: rotate(0) scale(.6); } 40% { transform: rotate(200deg) scale(1.15); }
@@ -430,7 +430,9 @@ button.big.pulse:not(:disabled) { animation: pulse 1.4s infinite; }
 .me { font-weight: 800; font-size: 1.1rem; display: flex; justify-content: space-between; align-items: center; }
 .pts { background: linear-gradient(135deg, #ab47bc, #6a1b9a); color: #fff; border-radius: 20px;
   padding: 3px 12px; font-size: 1rem; white-space: nowrap; }
-.sheet { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-top: 8px; }
+.sheet { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-top: 8px;
+  max-width: calc(820px * var(--s)); margin-left: auto; margin-right: auto; }
+.sheet.mini { max-width: calc(620px * var(--s)); }
 .cell { aspect-ratio: 1 / 1.15; border-radius: 6px; display: flex; align-items: center;
   justify-content: center; font-size: min(calc(4.6vw * var(--s)), 1.55rem); font-weight: 800;
   letter-spacing: -0.5px; border: 1px solid; overflow: hidden;
@@ -477,6 +479,16 @@ select { font-size: 1.1rem; padding: 10px; border: 2px solid #d1c4e9; border-rad
 .code { font-size: 2.4rem; font-weight: 900; letter-spacing: 8px; color: #6a1b9a; margin: 2px 0 2px; }
 .small { font-size: .9rem; color: #555; margin-top: 6px; word-break: break-all; }
 .hostbadge { background: #ede7f6; color: #6a1b9a; border-radius: 10px; padding: 1px 7px; font-size: .8rem; margin-left: 6px; }
+@media (min-width: 900px) {
+  .wrap { max-width: 1280px; display: grid; grid-template-columns: minmax(0, 1fr) 340px;
+    column-gap: 16px; align-items: start; }
+  .wrap > * { grid-column: 1; }
+  .wrap > .top { grid-column: 1 / -1; }
+  #chat { grid-column: 2; grid-row: 2 / span 30; position: sticky; top: 10px; align-self: start;
+    display: flex; flex-direction: column; height: calc(100vh - 80px); min-height: 320px; }
+  #chat .chatlog { flex: 1 1 auto; height: auto; min-height: 8rem; }
+  .chatpeek { display: none !important; }
+}
 .hidden { display: none !important; }
 </style></head>
 <body><div class="wrap">
@@ -548,7 +560,7 @@ select { font-size: 1.1rem; padding: 10px; border: 2px solid #d1c4e9; border-rad
   <div class="small hidden" id="againwait">Waiting for <b id="hostname"></b> to start a new game…</div>
   <div class="notes" id="notes"></div>
   <div class="chatpeek hidden" id="chatpeek"></div>
-  <div class="card">
+  <div class="card" id="mycard">
     <div class="me"><span id="mename"></span><span class="pts" id="metotal"></span></div>
     <div class="sheet" id="sheet"></div>
     <div class="pen" id="pen"></div>
@@ -671,8 +683,8 @@ updateMusic();
 // ---- text size ----
 let scale = parseFloat(load("qwixx_scale")) || 1;
 function applyScale() { docEl.style.setProperty("--s", scale.toFixed(2)); store("qwixx_scale", String(scale)); }
-$("bigger").addEventListener("click", () => { scale = Math.min(1.6, scale + 0.15); applyScale(); });
-$("smaller").addEventListener("click", () => { scale = Math.max(0.8, scale - 0.15); applyScale(); });
+$("bigger").addEventListener("click", () => { scale = Math.min(1.6, scale + 0.1); applyScale(); });
+$("smaller").addEventListener("click", () => { scale = Math.max(0.55, scale - 0.1); applyScale(); });
 applyScale();
 
 // ---- leaving ----
@@ -964,6 +976,7 @@ function render(v) {
   $("others").classList.toggle("hidden", !v.others.length || !!v.over);
 
   renderFinal(v);
+  $("mycard").classList.toggle("hidden", !!v.final);   // at the end your sheet is in the comparison
   $("againbox").classList.toggle("hidden", !(v.over && v.is_host));
   $("againwait").classList.toggle("hidden", !(v.over && !v.is_host));
   $("hostname").textContent = v.host_name || "";
