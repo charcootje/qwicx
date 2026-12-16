@@ -1,6 +1,6 @@
-# Qwixx online 🎲
+# Fun game🎲
 
-Play Qwixx with friends in the browser — on phones or computers, over Wi-Fi or 4G.
+Play Qwicx with friends in the browser — on phones or computers, over Wi-Fi or 4G.
 No installs for players: open the link, type your name, play.
 
 ## How to play
