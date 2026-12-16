@@ -1,0 +1,1 @@
+# No extra packages needed: the Qwixx server only uses the Python standard library.
